@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 const config: Config = {
   darkMode: ["class"],
@@ -22,6 +23,7 @@ const config: Config = {
         background: "var(--bg)",
         foreground: "var(--ink)",
         surface: "var(--surface)",
+        surfaceHover: "var(--surface-hover)",
         muted: {
           DEFAULT: "var(--surface)",
           foreground: "var(--muted)",
@@ -32,6 +34,7 @@ const config: Config = {
         },
         primary: {
           DEFAULT: "var(--ink)",
+          hover: "var(--ink-hover)",
           foreground: "#ffffff",
         },
         destructive: {
@@ -70,7 +73,7 @@ const config: Config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [tailwindcssAnimate],
 };
 
 export default config;

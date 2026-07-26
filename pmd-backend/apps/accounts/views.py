@@ -58,7 +58,7 @@ class GoogleLoginView(APIView):
         payload = {
             "access": result["access"],
             "refresh": result["refresh"],
-            "user": UserSerializer(result["user"]).data,
+            "user": result["user"],
         }
         out = TokenPairResponseSerializer(payload).data
         return Response({"success": True, "data": out}, status=status.HTTP_200_OK)

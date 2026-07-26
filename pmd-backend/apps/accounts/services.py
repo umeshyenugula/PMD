@@ -23,7 +23,10 @@ class AuthService:
         if not google_access_token:
             raise GoogleOAuthError("Google token response was missing access credentials.")
         google_refresh_token = token_data.get("refresh_token", "")
-        expires_in = token_data.get("expires_in", 3600)
+        try:
+            expires_in = int(token_data.get("expires_in", 3600))
+        except (TypeError, ValueError) as exc:
+            raise GoogleOAuthError("Google token response had an invalid expiry value.") from exc
 
         profile = google_oauth_service.fetch_userinfo(google_access_token)
         profile_email = profile.get("email")
@@ -66,7 +69,9 @@ class AuthService:
     def _store_oauth_token(
         self, *, user: User, access_token: str, refresh_token: str, expires_in: int, scope: str = ""
     ):
-        token, _ = OAuthToken.objects.get_or_create(user=user, provider=OAuthToken.Provider.GOOGLE)
+        token = OAuthToken.objects.filter(user=user, provider=OAuthToken.Provider.GOOGLE).first()
+        if not token:
+            token = OAuthToken(user=user, provider=OAuthToken.Provider.GOOGLE)
         token.access_token = access_token  # encrypted via model property setter
         if refresh_token:
             # Google only returns a refresh token on the very first consent —

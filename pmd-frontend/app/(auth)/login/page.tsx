@@ -26,7 +26,7 @@ export default function LoginPage() {
 
         <a
           href={buildGoogleAuthUrl()}
-          className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--ink)] px-5 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
+          className="group flex w-full items-center justify-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--ink)] px-5 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[var(--ink-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2"
         >
           <GoogleMark />
           Continue with Google

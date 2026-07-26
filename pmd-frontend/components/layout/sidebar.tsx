@@ -1,3 +1,5 @@
+"use client";
+
 import { Separator } from "@/components/ui/separator";
 import { Logo } from "@/components/shared/logo";
 import { NavLinks } from "@/components/layout/nav-links";

@@ -36,8 +36,11 @@ async function refreshAccessToken(): Promise<string | null> {
     refreshPromise = fetch("/api/auth/refresh", { method: "POST", credentials: "include" })
       .then(async (res) => {
         if (!res.ok) return null;
-        const body = (await res.json()) as { access?: string };
-        return body.access ?? null;
+        const body = (await res.json()) as {
+          success?: boolean;
+          data?: { access?: string };
+        };
+        return body.success ? body.data?.access ?? null : null;
       })
       .catch(() => null)
       .finally(() => {

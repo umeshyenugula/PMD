@@ -32,7 +32,16 @@ export async function POST(request: NextRequest) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ refresh: refreshToken }),
     cache: "no-store",
-  });
+  }).catch(() => null);
+
+  if (!djangoRes) {
+    const response = NextResponse.json(
+      { success: false, error: { detail: "Authentication service is unavailable.", status_code: 503 } },
+      { status: 503 }
+    );
+    clearRefreshCookie(response);
+    return response;
+  }
 
   const envelope = (await djangoRes.json()) as ApiEnvelope<DjangoRefreshPair>;
 

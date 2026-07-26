@@ -23,7 +23,7 @@ export function BlockLibraryItem({ entry }: { entry: BlockLibraryEntry }) {
       {...attributes}
       onClick={() => addBlock(entry.type)}
       className={cn(
-        "flex w-full items-center gap-3 rounded-xl border border-border bg-background p-3 text-left transition-colors hover:border-accent hover:bg-surface",
+        "flex w-full items-center gap-3 rounded-xl border border-border bg-background p-3 text-left transition-colors hover:border-accent hover:bg-surfaceHover",
         isDragging && "opacity-40"
       )}
       title={`Add ${entry.label} block`}

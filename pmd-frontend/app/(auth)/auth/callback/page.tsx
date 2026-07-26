@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLoginWithGoogle } from "@/features/auth/hooks/use-login";
 import { LoadingSpinner } from "@/components/shared/loading-spinner";
@@ -8,6 +8,14 @@ import { LoadingSpinner } from "@/components/shared/loading-spinner";
 type Status = "exchanging" | "error";
 
 export default function AuthCallbackPage() {
+  return (
+    <Suspense fallback={<CallbackLoading />}>
+      <AuthCallbackContent />
+    </Suspense>
+  );
+}
+
+function AuthCallbackContent() {
   const router = useRouter();
   const params = useSearchParams();
   const loginMutation = useLoginWithGoogle();
@@ -50,12 +58,20 @@ export default function AuthCallbackPage() {
           <p className="text-[14px] text-[var(--muted)]">{message}</p>
           <a
             href="/login"
-            className="rounded-xl bg-[var(--ink)] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[var(--accent)]"
+            className="rounded-xl bg-[var(--ink)] px-5 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[var(--ink-hover)]"
           >
             Back to sign in
           </a>
         </div>
       )}
+    </main>
+  );
+}
+
+function CallbackLoading() {
+  return (
+    <main className="flex min-h-screen flex-col items-center justify-center bg-white px-6">
+      <LoadingSpinner label="Verifying with Google…" />
     </main>
   );
 }

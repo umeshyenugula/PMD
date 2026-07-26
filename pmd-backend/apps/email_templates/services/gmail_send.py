@@ -26,6 +26,7 @@ from apps.accounts.oauth import GoogleOAuthError, google_oauth_service
 logger = logging.getLogger("apps.security")
 
 GMAIL_SEND_URL = "https://gmail.googleapis.com/gmail/v1/users/me/messages/send"
+GMAIL_SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send"
 _REFRESH_SKEW_SECONDS = 60
 
 
@@ -38,6 +39,10 @@ class GmailSendService:
         token = OAuthToken.objects.filter(user=user, provider=OAuthToken.Provider.GOOGLE).first()
         if token is None:
             raise GmailSendError("Connect a Google account before sending email.")
+        if not self._has_gmail_send_scope(token.scopes):
+            raise GmailSendError(
+                "Reconnect your Google account and grant the send email permission before sending."
+            )
 
         access_token = self._ensure_fresh_access_token(token)
         raw = self._build_raw_message(from_email=user.email, to=to, subject=subject, html=html)
@@ -77,6 +82,9 @@ class GmailSendService:
         message["Subject"] = subject
         message.attach(MIMEText(html, "html"))
         return base64.urlsafe_b64encode(message.as_bytes()).decode("ascii")
+
+    def _has_gmail_send_scope(self, scopes: str) -> bool:
+        return GMAIL_SEND_SCOPE in set(scopes.split())
 
     def _ensure_fresh_access_token(self, token: OAuthToken) -> str:
         needs_refresh = token.expires_at is not None and token.expires_at <= (
